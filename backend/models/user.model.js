@@ -73,9 +73,8 @@ const UserSchema = new mongoose.Schema(
 );
 
 // Pre-save middleware to remove confirmPassword field
-UserSchema.pre("save", function (next) {
+UserSchema.pre("save", function () {
   this.confirmPassword = undefined;
-  next();
 });
 
 const User = mongoose.model("User", UserSchema);
