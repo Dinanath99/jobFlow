@@ -16,14 +16,14 @@ const sendOTPEmail = async (employeeEmail, employeeName, OTP) => {
       host: "smtp.gmail.com",
       port: 587,
       auth: {
-        user: "dinanathmukhiya91@gmail.com",
-        pass: "vnxq qejp bvvm qgpb",
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
       },
     });
 
     // Define email content
     let mailOptions = {
-      from: "jobflow@gmail.com",
+      from: process.env.SMTP_USER,
       to: employeeEmail,
       subject: "OTP for Password Reset",
       text: `Dear Employee,\n\nYour OTP for password reset is: ${OTP}\n\nPlease enter this OTP on the reset password page.\n\nThank you.\n`,

@@ -96,7 +96,7 @@
 
 //     try {
 //       const res = await axios.post(
-//         `http://localhost:4000/api/v1/company/register`,
+//         `/api/v1/company/register`,
 //         { companyName },
 //         {
 //           headers: {
@@ -179,7 +179,7 @@ const CompanyCreate = () => {
 
     try {
       const res = await axios.post(
-        `http://localhost:4000/api/v1/company/register`,
+        `/api/v1/company/register`,
         { companyName },
         {
           headers: {

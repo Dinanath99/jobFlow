@@ -10,7 +10,7 @@ const useGetSimilarJobs = (jobId) => {
     if (!jobId) return; // Return early if jobId is not provided
     try {
       const response = await axios.get(
-        `http://localhost:4000/api/v1/similarjob/${jobId}`,
+        `/api/v1/similarjob/${jobId}`,
         {
           withCredentials: true,
         }

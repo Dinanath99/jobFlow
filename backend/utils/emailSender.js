@@ -7,13 +7,13 @@ const sendEmail = async (to, subject, text, html) => {
     port: 587, // Use 465 for SSL
     secure: false, // Set to true if using port 465
     auth: {
-      user: "dinanathmukhiya91@gmail.com", // Your SMTP username
-      pass: "vnxq qejp bvvm qgpb", // Your SMTP password
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
     },
   });
 
   const mailOptions = {
-    from: "JobFlow@gmail.com", // Sender address
+    from: process.env.SMTP_USER,
     to, // Recipient's email address
     subject, // Email subject
     text, // Email body (plain text)

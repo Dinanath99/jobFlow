@@ -7,7 +7,7 @@ import { deleteJob as deleteJobAction } from "../redux/jobSlice"; // Adjust the 
 export const deleteJob = (jobId) => async (dispatch) => {
   try {
     await axios.delete(
-      `http://localhost:4000/api/v1/jobs/delete/${jobId}`, // Adjust the URL based on your API structure
+      `/api/v1/jobs/delete/${jobId}`, // Adjust the URL based on your API structure
       {
         withCredentials: true,
       }
@@ -26,7 +26,7 @@ export const deleteJob = (jobId) => async (dispatch) => {
 // Action to fetch all jobs
 export const fetchJobs = () => async (dispatch) => {
   try {
-    const response = await axios.get("http://localhost:4000/api/v1/job", {
+    const response = await axios.get("/api/v1/job", {
       withCredentials: true,
     });
     dispatch({ type: "FETCH_JOBS_SUCCESS", payload: response.data });

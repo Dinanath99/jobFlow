@@ -6,7 +6,7 @@ import { deleteCompany as deleteCompanyAction } from "../redux/companySlice"; //
 export const deleteCompany = (companyId) => async (dispatch) => {
   try {
     await axios.delete(
-      `http://localhost:4000/api/v1/company/delete/${companyId}`,
+      `/api/v1/company/delete/${companyId}`,
       {
         withCredentials: true,
       }
@@ -26,7 +26,7 @@ export const deleteCompany = (companyId) => async (dispatch) => {
 
 export const fetchCompanies = () => async (dispatch) => {
   try {
-    const response = await axios.get("http://localhost:4000/api/v1/company");
+    const response = await axios.get("/api/v1/company");
     dispatch({ type: "FETCH_COMPANIES_SUCCESS", payload: response.data });
   } catch (error) {
     dispatch({ type: "FETCH_COMPANIES_FAIL", payload: error });

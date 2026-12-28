@@ -28,7 +28,7 @@ const JobEdit = () => {
       try {
         setLoading(true);
         const response = await axios.get(
-          `http://localhost:4000/api/v1/jobs/getbyid/${id}`
+          `/api/v1/jobs/getbyid/${id}`
         );
         setJob(response.data.job);
       } catch (error) {
@@ -49,7 +49,7 @@ const JobEdit = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post(`http://localhost:4000/api/v1/jobs/update/${id}`, job, {
+      await axios.post(`/api/v1/jobs/update/${id}`, job, {
         withCredentials: true,
       });
       navigate("/recruiter/recruiterJobs"); // Redirect to the job listing page after update

@@ -21,8 +21,7 @@ const registerUser = async (req, res) => {
       });
     }
     const file = req.file;
-    const fileUri = getDataUri(file);
-    const cloudResponse = await cloudinary.uploader.upload(fileUri.content);
+    const cloudResponse = file ? await cloudinary.uploader.upload(getDataUri(file).content) : null;
 
     const user = await User.findOne({ email });
     if (user) {
@@ -41,17 +40,17 @@ const registerUser = async (req, res) => {
       phoneNumber,
       role,
       profile: {
-        profilePhoto: cloudResponse.secure_url,
+        profilePhoto: cloudResponse?.secure_url || "",
       },
     });
 
     //.save function is used to save the data to the database
-    newUser.save();
+
 
     res.status(201).json({
       success: true,
       message: "User created successfully",
-      data: newUser,
+      data: { _id: newUser._id, fullname: newUser.fullname, role: newUser.role },
     });
   } catch (error) {
     res.status(500).json({
@@ -117,6 +116,8 @@ const loginUser = async (req, res) => {
       .cookie("token", token, {
         maxAge: 1 * 24 * 60 * 60 * 1000,
         httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
       })
       .json({
         message: `Welcome ${user.fullname}`,
@@ -125,7 +126,7 @@ const loginUser = async (req, res) => {
         token,
       });
   } catch (error) {
-    console.log(error);
+    return res.status(500).json({ success: false, message: "Login failed" });
   }
 };
 
@@ -236,6 +237,9 @@ const updateProfile = async (req, res) => {
 //verify OTP and password
 
 const forgotPassword = async (req, res) => {
+  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    return res.status(503).json({ success: false, message: "Password reset email is temporarily unavailable." });
+  }
   try {
     const { email } = req.body;
     const employee = await User.findOne({ email });
